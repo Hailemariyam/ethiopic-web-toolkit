@@ -1,0 +1,31 @@
+{
+  "name": "@ethiopic/example-vue",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Ethiopic typing, language state and typography in a Vue app, with @ethiopic/vue.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview --port 4183 --strictPort",
+    "typecheck": "vue-tsc --noEmit",
+    "lint": "eslint ."
+  },
+  "dependencies": {
+    "@ethiopic/keyboard": "workspace:*",
+    "@ethiopic/text-utils": "workspace:*",
+    "@ethiopic/typography": "workspace:*",
+    "@ethiopic/vue": "workspace:*",
+    "vue": "catalog:"
+  },
+  "devDependencies": {
+    "@ethiopic/eslint-config": "workspace:*",
+    "@ethiopic/tsconfig": "workspace:*",
+    "@vitejs/plugin-vue": "catalog:",
+    "eslint": "catalog:",
+    "typescript": "catalog:",
+    "vite": "catalog:",
+    "vue-tsc": "catalog:"
+  }
+}

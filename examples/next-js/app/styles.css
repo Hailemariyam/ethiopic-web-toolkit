@@ -1,0 +1,70 @@
+:root {
+  color-scheme: light dark;
+  font-family: system-ui, sans-serif;
+}
+
+main {
+  max-inline-size: 42rem;
+  margin: 0 auto;
+  padding: 1.5rem;
+}
+
+section {
+  margin-block: 2rem;
+}
+
+label {
+  display: block;
+  font-weight: 600;
+  margin-block-end: 0.25rem;
+}
+
+textarea,
+input {
+  box-sizing: border-box;
+  inline-size: 100%;
+  padding: 0.5rem;
+  font: inherit;
+  font-size: 1.25rem;
+}
+
+button {
+  margin-block-start: 0.5rem;
+  padding: 0.4rem 0.8rem;
+  font: inherit;
+}
+
+button[aria-pressed="false"] {
+  opacity: 0.75;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.25rem 1rem;
+}
+
+.stats dd {
+  margin: 0;
+}
+
+output {
+  font-size: 1.5rem;
+}
+
+.settings {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-block: 1rem;
+}
+
+.settings label {
+  font-weight: 600;
+}
+
+.settings select {
+  display: block;
+  margin-block-start: 0.25rem;
+  font: inherit;
+}

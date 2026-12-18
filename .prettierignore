@@ -1,0 +1,14 @@
+dist/
+coverage/
+.turbo/
+.next/
+next-env.d.ts
+examples/next-js/app/typography.css
+apps/docs/site/
+**/.vitepress/cache/
+test-results/
+playwright-report/
+pnpm-lock.yaml
+.changeset/*.md
+packages/fonts/src/catalog/measurements.generated.ts
+packages/text-utils/src/unicode/data.generated.ts

@@ -1,0 +1,49 @@
+{
+  "name": "@ethiopic/playground",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Playground for the Ethiopic Web Toolkit: browse and compare fonts, set typography for mixed Ethiopic and Latin text, type with Ethiopic keyboard layouts, and inspect Ethiopic text and its Unicode characters.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.node.json",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "test:coverage": "vitest run",
+    "test:e2e": "playwright test",
+    "clean": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\"",
+    "verify:keyman": "node scripts/fetch-keyman.mjs && playwright test --config playwright.reference.config.ts"
+  },
+  "dependencies": {
+    "@ethiopic/core": "workspace:*",
+    "@ethiopic/fonts": "workspace:*",
+    "@ethiopic/keyboard": "workspace:*",
+    "@ethiopic/text-utils": "workspace:*",
+    "@ethiopic/typography": "workspace:*",
+    "@fontsource-variable/google-sans": "5.3.5",
+    "@fontsource-variable/menbere": "5.3.1",
+    "@fontsource-variable/noto-sans-ethiopic": "5.3.1",
+    "@fontsource-variable/noto-serif-ethiopic": "5.3.1",
+    "@fontsource/abyssinica-sil": "5.3.1",
+    "@fontsource/agbalumo": "5.3.1",
+    "@fontsource/hibur-mono": "5.3.2"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@ethiopic/eslint-config": "workspace:*",
+    "@ethiopic/react": "workspace:*",
+    "@ethiopic/tsconfig": "workspace:*",
+    "@ethiopic/vitest-config": "workspace:*",
+    "@ethiopic/vue": "workspace:*",
+    "@ethiopic/web-components": "workspace:*",
+    "@playwright/test": "1.66.0",
+    "@types/node": "26.6.12",
+    "eslint": "catalog:",
+    "typescript": "catalog:",
+    "vite": "catalog:",
+    "vitest": "catalog:"
+  }
+}

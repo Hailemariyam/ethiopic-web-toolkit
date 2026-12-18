@@ -1,0 +1,22 @@
+name: Feature request
+description: Suggest something the toolkit should do.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: The problem
+      description: What are you building, and what is hard to do with the toolkit today?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What you propose
+    validations:
+      required: true
+  - type: textarea
+    id: sources
+    attributes:
+      label: Standards or sources
+      description: If the request involves Unicode, language, typography or keyboard behaviour, link the standard or reference it should follow.

@@ -1,0 +1,62 @@
+{
+  "name": "@ethiopic/web-components",
+  "version": "0.1.0",
+  "description": "Framework-independent custom elements for Ethiopic text: <ethiopic-keyboard> adds live Ethiopic typing to the input, textarea or contenteditable element inside it. Defined on request, so importing it during server rendering is safe.",
+  "keywords": [
+    "ethiopic",
+    "web-components",
+    "custom-elements",
+    "keyboard",
+    "amharic"
+  ],
+  "license": "MIT",
+  "homepage": "https://hailemariyam.github.io/ethiopic-web-toolkit/packages/web-components",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Hailemariyam/ethiopic-web-toolkit.git",
+    "directory": "packages/web-components"
+  },
+  "bugs": "https://github.com/Hailemariyam/ethiopic-web-toolkit/issues",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "@ethiopic/source": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "src",
+    "!src/**/*.test.*",
+    "!src/test-support",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "pnpm run clean && tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "clean": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\""
+  },
+  "dependencies": {
+    "@ethiopic/core": "workspace:*",
+    "@ethiopic/keyboard": "workspace:*"
+  },
+  "devDependencies": {
+    "@ethiopic/eslint-config": "workspace:*",
+    "@ethiopic/tsconfig": "workspace:*",
+    "@ethiopic/vitest-config": "workspace:*",
+    "@vitest/coverage-v8": "catalog:",
+    "eslint": "catalog:",
+    "jsdom": "catalog:",
+    "typescript": "catalog:",
+    "vitest": "catalog:"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

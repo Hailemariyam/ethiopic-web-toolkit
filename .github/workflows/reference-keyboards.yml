@@ -1,0 +1,52 @@
+name: Reference keyboards
+
+# Types every Amharic mnemonic fixture, and 2,500 random key sequences, into the reference
+# implementation (KeymanWeb with the Geʾez Frontier Foundation's Amharic keyboard) and compares the
+# text with the toolkit's layout. Runs when the keyboard package changes, and on demand.
+
+on:
+  push:
+    branches: [main]
+    paths: ["packages/keyboard/**", "apps/playground/reference/**"]
+  pull_request:
+    paths: ["packages/keyboard/**", "apps/playground/reference/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  keyman:
+    name: Amharic mnemonic vs KeymanWeb
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Install Chromium
+        run: pnpm --filter @ethiopic/playground exec playwright install --with-deps chromium
+
+      - name: Build the keyboard package
+        run: pnpm turbo run build --filter=@ethiopic/keyboard
+
+      - name: Compare with the reference implementation
+        run: pnpm verify:keyman
+
+      - name: Upload the comparison report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: keyman-comparison
+          path: apps/playground/.cache/keyman/report.json
+          if-no-files-found: ignore
+          retention-days: 14

@@ -1,0 +1,30 @@
+{
+  "name": "@ethiopic/example-vanilla-js",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Ethiopic typing, typography and text utilities in a page without a framework.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview --port 4181 --strictPort",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint ."
+  },
+  "dependencies": {
+    "@ethiopic/core": "workspace:*",
+    "@ethiopic/keyboard": "workspace:*",
+    "@ethiopic/text-utils": "workspace:*",
+    "@ethiopic/typography": "workspace:*",
+    "@ethiopic/web-components": "workspace:*",
+    "@fontsource-variable/noto-sans-ethiopic": "5.3.1"
+  },
+  "devDependencies": {
+    "@ethiopic/eslint-config": "workspace:*",
+    "@ethiopic/tsconfig": "workspace:*",
+    "eslint": "catalog:",
+    "typescript": "catalog:",
+    "vite": "catalog:"
+  }
+}

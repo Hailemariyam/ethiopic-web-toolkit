@@ -1,0 +1,28 @@
+name: Keyboard layout evidence
+description: Share references for a keyboard layout, such as Power Geez or Visual Geez, or report a mapping that differs from them.
+labels: [keyboard-layout, data]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Layouts ship only after their mappings are verified against authentic references: see [the verification protocol](https://github.com/Hailemariyam/ethiopic-web-toolkit/blob/main/standards/keyboard-layouts/README.md). Please don't paste copyrighted manuals or software. Describe what the reference says or what the software does, in your own words or as key sequences and results.
+  - type: input
+    id: layout
+    attributes:
+      label: Layout
+      placeholder: Power Geez
+    validations:
+      required: true
+  - type: textarea
+    id: reference
+    attributes:
+      label: The reference
+      description: Who published it, which product and version it describes, and where it can be obtained.
+    validations:
+      required: true
+  - type: textarea
+    id: mappings
+    attributes:
+      label: Key sequences and results
+      description: One per line, for example `se → ሰ`. Say how you observed each one (documentation, or typing in the product).
+      render: text

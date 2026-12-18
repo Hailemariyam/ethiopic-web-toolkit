@@ -1,0 +1,74 @@
+{
+  "name": "@ethiopic/fonts",
+  "version": "0.1.0",
+  "description": "Ethiopic font catalog with metadata, licences and Unicode coverage measured from the font files; @font-face and font stack generation, font inspection and browser font loading.",
+  "keywords": [
+    "ethiopic",
+    "fonts",
+    "font-face",
+    "amharic",
+    "tigrinya",
+    "geez",
+    "typography"
+  ],
+  "license": "MIT",
+  "homepage": "https://hailemariyam.github.io/ethiopic-web-toolkit/packages/fonts",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Hailemariyam/ethiopic-web-toolkit.git",
+    "directory": "packages/fonts"
+  },
+  "bugs": "https://github.com/Hailemariyam/ethiopic-web-toolkit/issues",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "@ethiopic/source": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./inspect": {
+      "@ethiopic/source": "./src/inspect/index.ts",
+      "types": "./dist/inspect/index.d.ts",
+      "default": "./dist/inspect/index.js"
+    },
+    "./dom": {
+      "@ethiopic/source": "./src/dom/index.ts",
+      "types": "./dist/dom/index.d.ts",
+      "default": "./dist/dom/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "src",
+    "!src/**/*.test.*",
+    "!src/test-support",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "pnpm run clean && tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "measure": "pnpm run build && node scripts/measure-fonts.mjs && pnpm run build",
+    "measure:check": "pnpm run build && node scripts/measure-fonts.mjs --check",
+    "clean": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\""
+  },
+  "dependencies": {
+    "@ethiopic/core": "workspace:*"
+  },
+  "devDependencies": {
+    "@ethiopic/eslint-config": "workspace:*",
+    "@ethiopic/tsconfig": "workspace:*",
+    "@ethiopic/vitest-config": "workspace:*",
+    "@vitest/coverage-v8": "catalog:",
+    "eslint": "catalog:",
+    "typescript": "catalog:",
+    "vitest": "catalog:"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

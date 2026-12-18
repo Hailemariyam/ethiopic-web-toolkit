@@ -1,0 +1,66 @@
+{
+  "name": "@ethiopic/text-utils",
+  "version": "0.1.0",
+  "description": "Unicode utilities for Ethiopic text: detection, character information, validation, lossless normalization, Ethiopic numerals, word and sentence segmentation, script runs and grapheme-safe string helpers.",
+  "keywords": [
+    "ethiopic",
+    "unicode",
+    "amharic",
+    "tigrinya",
+    "geez",
+    "fidel",
+    "numerals",
+    "segmentation",
+    "normalization"
+  ],
+  "license": "MIT",
+  "homepage": "https://hailemariyam.github.io/ethiopic-web-toolkit/packages/text-utils",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Hailemariyam/ethiopic-web-toolkit.git",
+    "directory": "packages/text-utils"
+  },
+  "bugs": "https://github.com/Hailemariyam/ethiopic-web-toolkit/issues",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "@ethiopic/source": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "src",
+    "!src/**/*.test.*",
+    "!src/test-support",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "pnpm run clean && tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "unicode": "node scripts/generate-unicode-data.mjs",
+    "unicode:check": "node scripts/generate-unicode-data.mjs --check",
+    "clean": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\""
+  },
+  "dependencies": {
+    "@ethiopic/core": "workspace:*"
+  },
+  "devDependencies": {
+    "@ethiopic/eslint-config": "workspace:*",
+    "@ethiopic/tsconfig": "workspace:*",
+    "@ethiopic/vitest-config": "workspace:*",
+    "@vitest/coverage-v8": "catalog:",
+    "eslint": "catalog:",
+    "typescript": "catalog:",
+    "vitest": "catalog:"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="am">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>የማመልከቻ ቅጽ · Application form (fictional example)</title>
+    <script type="module" src="/src/main.ts"></script>
+  </head>
+  <body>
+    <div class="demo-banner" role="note">
+      <div>
+        <p lang="en">
+          <strong>Demonstration only.</strong> This is not a government service. The office and the
+          form are made up, and nothing you enter leaves this page.
+        </p>
+        <p>ይህ ምሳሌ ብቻ ነው። የመንግሥት አገልግሎት አይደለም።</p>
+      </div>
+    </div>
+
+    <header class="masthead">
+      <p class="office">
+        <span>የምሳሌ ከተማ አስተዳደር</span>
+        <span lang="en">Example City Administration</span>
+      </p>
+    </header>
+
+    <main>
+      <h1>
+        <span>የማመልከቻ ቅጽ</span>
+        <span class="translation" lang="en">Application form</span>
+      </h1>
+
+      <p lang="en" class="intro">
+        Write the fields marked <span lang="am">በግዕዝ ፊደል</span> in Ethiopic script. Type Latin keys,
+        such as <kbd>abebe</kbd>, to get <span lang="am">አበበ</span>.
+      </p>
+
+      <div id="error-summary" class="error-summary" tabindex="-1" hidden>
+        <h2>
+          <span>ስህተቶች አሉ</span>
+          <span class="translation" lang="en">There is a problem</span>
+        </h2>
+        <ul id="error-list"></ul>
+      </div>
+
+      <form id="application" novalidate>
+        <p class="typing-switch" lang="en">
+          <button id="typing" type="button" aria-pressed="true">Ethiopic typing</button>
+          Switch it off if you use your computer's own Amharic keyboard.
+        </p>
+
+        <fieldset>
+          <legend>
+            <span>ስም በግዕዝ ፊደል</span>
+            <span class="translation" lang="en">Name, in Ethiopic script</span>
+          </legend>
+
+          <ethiopic-keyboard class="field" layout="amharic-mnemonic">
+            <label for="given-name">
+              <span>ስም</span>
+              <span class="translation" lang="en">Given name</span>
+            </label>
+            <p class="error" id="given-name-error" hidden></p>
+            <input
+              id="given-name"
+              name="given-name"
+              autocomplete="given-name"
+              autocapitalize="off"
+              spellcheck="false"
+              required
+            />
+          </ethiopic-keyboard>
+
+          <ethiopic-keyboard class="field" layout="amharic-mnemonic">
+            <label for="father-name">
+              <span>የአባት ስም</span>
+              <span class="translation" lang="en">Father's name</span>
+            </label>
+            <p class="error" id="father-name-error" hidden></p>
+            <input
+              id="father-name"
+              name="father-name"
+              autocomplete="off"
+              autocapitalize="off"
+              spellcheck="false"
+              required
+            />
+          </ethiopic-keyboard>
+
+          <ethiopic-keyboard class="field" layout="amharic-mnemonic">
+            <label for="grandfather-name">
+              <span>የአያት ስም</span>
+              <span class="translation" lang="en">Grandfather's name</span>
+            </label>
+            <p class="error" id="grandfather-name-error" hidden></p>
+            <input
+              id="grandfather-name"
+              name="grandfather-name"
+              autocomplete="off"
+              autocapitalize="off"
+              spellcheck="false"
+              required
+            />
+          </ethiopic-keyboard>
+        </fieldset>
+
+        <ethiopic-keyboard class="field" layout="amharic-mnemonic">
+          <label for="address">
+            <span>አድራሻ</span>
+            <span class="translation" lang="en">Address, in Ethiopic script</span>
+          </label>
+          <p class="hint" id="address-hint" lang="en">
+            Type <kbd>::</kbd> for a full stop (<span lang="am">።</span>). Two wordspaces (<span
+              lang="am"
+              >፡፡</span
+            >) in pasted text become one when you check your answers.
+          </p>
+          <p class="error" id="address-error" hidden></p>
+          <textarea
+            id="address"
+            name="address"
+            rows="3"
+            autocomplete="off"
+            autocapitalize="off"
+            spellcheck="false"
+            aria-describedby="address-hint"
+            required
+          ></textarea>
+        </ethiopic-keyboard>
+
+        <fieldset lang="en">
+          <legend>
+            <span lang="am">ሌሎች መረጃዎች</span>
+            <span class="translation">Other details</span>
+          </legend>
+
+          <div class="field">
+            <label for="latin-name">
+              <span lang="am">ስም በላቲን ፊደል</span>
+              <span class="translation">Full name in Latin letters, as in your passport</span>
+            </label>
+            <p class="error" id="latin-name-error" hidden></p>
+            <input
+              id="latin-name"
+              name="latin-name"
+              autocomplete="name"
+              spellcheck="false"
+              required
+            />
+          </div>
+
+          <div class="field">
+            <label for="birth-year">
+              <span lang="am">የትውልድ ዓመት</span>
+              <span class="translation">Year of birth</span>
+            </label>
+            <p class="hint" id="birth-year-hint">
+              In Ethiopic numerals:
+              <output id="birth-year-numerals" for="birth-year" lang="am">–</output>
+            </p>
+            <p class="error" id="birth-year-error" hidden></p>
+            <input
+              id="birth-year"
+              name="birth-year"
+              inputmode="numeric"
+              autocomplete="bday-year"
+              aria-describedby="birth-year-hint"
+              class="short"
+              required
+            />
+          </div>
+
+          <div class="field">
+            <label for="phone">
+              <span lang="am">ስልክ ቁጥር</span>
+              <span class="translation">Phone number (optional)</span>
+            </label>
+            <p class="error" id="phone-error" hidden></p>
+            <input id="phone" name="phone" type="tel" autocomplete="tel" class="medium" />
+          </div>
+        </fieldset>
+
+        <button type="submit">
+          <span>መልሶቹን ይመልከቱ</span>
+          <span class="translation" lang="en">Check your answers</span>
+        </button>
+      </form>
+
+      <section id="review" class="review" tabindex="-1" aria-labelledby="review-heading" hidden>
+        <h2 id="review-heading">
+          <span>መልሶችዎ</span>
+          <span class="translation" lang="en">Your answers</span>
+        </h2>
+        <p lang="en">Nothing has been sent: this example has no server.</p>
+        <dl id="review-list"></dl>
+      </section>
+    </main>
+  </body>
+</html>

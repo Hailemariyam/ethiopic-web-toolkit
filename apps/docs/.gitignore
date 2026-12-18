@@ -1,0 +1,4 @@
+# Written by scripts/sync.mjs from the repository's Markdown files.
+site/
+.vitepress/cache/
+.vitepress/dist/

@@ -1,0 +1,41 @@
+{
+  "name": "ethiopic-web-toolkit",
+  "private": true,
+  "description": "Ethiopic Web Standards & Typography Toolkit: keyboard input, fonts, typography and Unicode utilities for Ethiopic script on the web.",
+  "type": "module",
+  "packageManager": "pnpm@12.29.0",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "build": "turbo run build",
+    "lint": "turbo run lint",
+    "typecheck": "turbo run typecheck",
+    "test": "turbo run test",
+    "test:coverage": "turbo run test:coverage",
+    "test:e2e": "pnpm --filter @ethiopic/playground test:e2e",
+    "test:examples": "pnpm --filter @ethiopic/examples-e2e test:e2e",
+    "verify:keyman": "pnpm --filter @ethiopic/playground verify:keyman",
+    "verify:packages": "node scripts/verify-packages.mjs",
+    "verify:browser-support": "node scripts/browser-support.mjs --check",
+    "fonts:measure-check": "pnpm --filter @ethiopic/fonts measure:check",
+    "playground": "pnpm --filter @ethiopic/playground dev",
+    "docs": "pnpm --filter @ethiopic/docs dev",
+    "check": "turbo run lint typecheck test:coverage build && pnpm verify:packages && pnpm verify:browser-support && prettier --check .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "changeset": "changeset",
+    "version-packages": "changeset version && prettier --write --log-level warn \"packages/*/CHANGELOG.md\"",
+    "release": "turbo run build --filter=./packages/* && changeset publish",
+    "clean": "turbo run clean && node -e \"require('node:fs').rmSync('.turbo',{recursive:true,force:true})\"",
+    "browser-support": "node scripts/browser-support.mjs"
+  },
+  "devDependencies": {
+    "@changesets/cli": "3.2.0",
+    "@mdn/browser-compat-data": "8.1.13",
+    "prettier": "3.10.2",
+    "turbo": "2.11.14",
+    "typescript": "catalog:"
+  },
+  "license": "MIT"
+}

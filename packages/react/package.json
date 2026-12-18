@@ -1,0 +1,71 @@
+{
+  "name": "@ethiopic/react",
+  "version": "0.1.0",
+  "description": "React hooks for Ethiopic text: live Ethiopic typing in any input, textarea or contenteditable element, the application's language, and typography stylesheets. Hooks only, no components; works with server rendering.",
+  "keywords": [
+    "ethiopic",
+    "react",
+    "hooks",
+    "keyboard",
+    "amharic",
+    "typography"
+  ],
+  "license": "MIT",
+  "homepage": "https://hailemariyam.github.io/ethiopic-web-toolkit/packages/react",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Hailemariyam/ethiopic-web-toolkit.git",
+    "directory": "packages/react"
+  },
+  "bugs": "https://github.com/Hailemariyam/ethiopic-web-toolkit/issues",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "@ethiopic/source": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "src",
+    "!src/**/*.test.*",
+    "!src/test-support",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "pnpm run clean && tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "clean": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\""
+  },
+  "dependencies": {
+    "@ethiopic/core": "workspace:*",
+    "@ethiopic/keyboard": "workspace:*",
+    "@ethiopic/typography": "workspace:*"
+  },
+  "peerDependencies": {
+    "react": ">=18.0.0"
+  },
+  "devDependencies": {
+    "@ethiopic/eslint-config": "workspace:*",
+    "@ethiopic/tsconfig": "workspace:*",
+    "@ethiopic/vitest-config": "workspace:*",
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
+    "@vitest/coverage-v8": "catalog:",
+    "eslint": "catalog:",
+    "jsdom": "catalog:",
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "typescript": "catalog:",
+    "vitest": "catalog:"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

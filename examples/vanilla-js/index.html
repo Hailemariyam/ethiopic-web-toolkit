@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ethiopic Web Toolkit: plain JavaScript example</title>
+    <script type="module" src="/src/main.ts"></script>
+  </head>
+  <body>
+    <main>
+      <h1>Plain JavaScript</h1>
+      <p>
+        Type Latin keys, such as <kbd>selam</kbd>, to get Ethiopic text. No framework: the page uses
+        <code>@ethiopic/keyboard/dom</code>, the <code>&lt;ethiopic-keyboard&gt;</code> element and
+        <code>@ethiopic/text-utils</code>.
+      </p>
+
+      <section aria-labelledby="attach-heading">
+        <h2 id="attach-heading">attachKeyboard</h2>
+        <label for="message">Message</label>
+        <textarea
+          id="message"
+          lang="am"
+          rows="4"
+          autocapitalize="off"
+          spellcheck="false"
+        ></textarea>
+        <button id="typing" type="button" aria-pressed="true">Ethiopic typing</button>
+        <dl class="stats" aria-live="polite">
+          <dt>Words</dt>
+          <dd id="word-count">0</dd>
+          <dt>Characters</dt>
+          <dd id="character-count">0</dd>
+          <dt>Script</dt>
+          <dd id="script">–</dd>
+        </dl>
+      </section>
+
+      <section aria-labelledby="element-heading">
+        <h2 id="element-heading">The custom element</h2>
+        <ethiopic-keyboard layout="amharic-mnemonic">
+          <label for="name">Name</label>
+          <input id="name" lang="am" autocomplete="name" autocapitalize="off" spellcheck="false" />
+        </ethiopic-keyboard>
+      </section>
+
+      <section aria-labelledby="numerals-heading">
+        <h2 id="numerals-heading">Ethiopic numerals</h2>
+        <label for="number">Number</label>
+        <input id="number" type="number" min="1" step="1" value="2026" />
+        <p>In Ethiopic numerals: <output id="numerals" for="number" lang="am"></output></p>
+      </section>
+    </main>
+  </body>
+</html>

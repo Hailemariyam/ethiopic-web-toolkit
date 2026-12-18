@@ -1,0 +1,27 @@
+{
+  "$schema": "https://unpkg.com/@changesets/config@3.0.0/schema.json",
+  "changelog": "@changesets/cli/changelog",
+  "commit": false,
+  "fixed": [
+    [
+      "@ethiopic/core",
+      "@ethiopic/fonts",
+      "@ethiopic/keyboard",
+      "@ethiopic/react",
+      "@ethiopic/text-utils",
+      "@ethiopic/typography",
+      "@ethiopic/vue",
+      "@ethiopic/web-components"
+    ]
+  ],
+  "linked": [],
+  "access": "public",
+  "baseBranch": "main",
+  "updateInternalDependencies": "patch",
+  "ignore": [],
+  "format": false,
+  "privatePackages": {
+    "version": false,
+    "tag": false
+  }
+}

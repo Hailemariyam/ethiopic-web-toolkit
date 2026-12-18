@@ -1,0 +1,20 @@
+{
+  "name": "@ethiopic/vitest-config",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Shared Vitest preset for Ethiopic Web Toolkit packages.",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "default": "./index.js"
+    }
+  },
+  "dependencies": {
+    "vite": "catalog:"
+  },
+  "peerDependencies": {
+    "@vitest/coverage-v8": "^5.0.0",
+    "vitest": "^5.0.0"
+  }
+}

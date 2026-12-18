@@ -1,0 +1,126 @@
+{
+  "$comment": "Font files measured by scripts/measure-fonts.mjs, each checked against its SHA-256: the files Google Fonts serves, from the google/fonts repository at a pinned commit, and the WOFF2 subsets in the Fontsource npm packages, at the versions the catalog records, from the jsDelivr npm mirror.",
+  "repository": "https://github.com/google/fonts",
+  "families": [
+    {
+      "id": "noto-sans-ethiopic",
+      "directory": "ofl/notosansethiopic",
+      "commit": "8b0a1d0f5983c89bc2b93f1b5fb55f9e252744b5",
+      "files": [
+        {
+          "name": "NotoSansEthiopic[wdth,wght].ttf",
+          "sha256": "0dbccc00b22d180ebd6a4bd8a733918a29e709fa6798023adc3e6cd40da65077"
+        }
+      ],
+      "fontsource": {
+        "files/noto-sans-ethiopic-ethiopic-standard-normal.woff2": "e45af905feb3d5a41cad629f4884a1c878167a20e01b86d2bf5d1fb741ad8c60",
+        "files/noto-sans-ethiopic-latin-ext-standard-normal.woff2": "e2e56bc03c0a38b6df44a93ef356d0ea9080df7b572aead10624e18e020cf6e2",
+        "files/noto-sans-ethiopic-latin-standard-normal.woff2": "2ad0f41368464c1124b817d7199a1cdb35b320e491ece801ba15d97defa95861"
+      }
+    },
+    {
+      "id": "noto-serif-ethiopic",
+      "directory": "ofl/notoserifethiopic",
+      "commit": "8b0a1d0f5983c89bc2b93f1b5fb55f9e252744b5",
+      "files": [
+        {
+          "name": "NotoSerifEthiopic[wdth,wght].ttf",
+          "sha256": "49d5daa6c3477a427f5d4f8a5ae9ea7f0a04ea7f865fc21f7e08fc4aed70d92a"
+        }
+      ],
+      "fontsource": {
+        "files/noto-serif-ethiopic-ethiopic-standard-normal.woff2": "2c22d5bf8f5ee58bcd43f5c94be3ae04ee73b05f18178933f700c78a4abc334e",
+        "files/noto-serif-ethiopic-latin-ext-standard-normal.woff2": "afe3c192012c39f156560c75e369bf82342e7a9de786f88cd58f99ecef563ee8",
+        "files/noto-serif-ethiopic-latin-standard-normal.woff2": "0ac041c6dfb81a4805d6fbaf5afc25d454a852509fc807573be3e22034fa18e2"
+      }
+    },
+    {
+      "id": "menbere",
+      "directory": "ofl/menbere",
+      "commit": "590db0c4cb951a8be8772a46bef103de7334e4f7",
+      "files": [
+        {
+          "name": "Menbere[wght].ttf",
+          "sha256": "4705b09c466787f6a69d0203cf98fee7eab7a023517c43350543b6d7dbed2654"
+        }
+      ],
+      "fontsource": {
+        "files/menbere-ethiopic-wght-normal.woff2": "c92f6b75fea08ac7b9066236470fdadf93502be5c65950f69d41996e1f98bd3c",
+        "files/menbere-latin-ext-wght-normal.woff2": "91563c825568db5ee15943a8b516f8cd7c700dd5cd61f6324668d5c14d6a271c",
+        "files/menbere-latin-wght-normal.woff2": "43bd5809a721cfb4120bef6501204cd46b915272bab1d379d752fe246fbee03c"
+      }
+    },
+    {
+      "id": "abyssinica-sil",
+      "directory": "ofl/abyssinicasil",
+      "commit": "6484ce4fba7e3b8d7815ebc13d70edda6c5eb77b",
+      "files": [
+        {
+          "name": "AbyssinicaSIL-Regular.ttf",
+          "sha256": "f0e4fb92ee26967a3e6462342494956a3798b952345f917e1388913bb191cf2b"
+        }
+      ],
+      "fontsource": {
+        "files/abyssinica-sil-ethiopic-400-normal.woff2": "f32f3b9c92c9f3e0295359f0f4a0706a326e8a15ac41290dd21ca0a2778c4255",
+        "files/abyssinica-sil-latin-400-normal.woff2": "1cc1014d3ad292e0abe779bdb6866198725cc32397ca48e7dfc1356cf99e2cd5",
+        "files/abyssinica-sil-latin-ext-400-normal.woff2": "4d3453044f8f43f3f2371042c78103e7ad53344f5d476fb9645371a4903588f3"
+      }
+    },
+    {
+      "id": "hibur-mono",
+      "directory": "ofl/hiburmono",
+      "commit": "680508bc670479994fe6809c53473603dbddd63d",
+      "files": [
+        {
+          "name": "HiburMono-Regular.ttf",
+          "sha256": "b53037ea7a7610a99fda2b1eaf29cabcf19225f4c9b97f635d2ae6ff00bcd8bb"
+        }
+      ],
+      "fontsource": {
+        "files/hibur-mono-ethiopic-400-normal.woff2": "f82605743f7ef9415c1411775215e8f6664b78664905e073f675b2b471857afd",
+        "files/hibur-mono-latin-400-normal.woff2": "0187dc964e017ea5b993330399e504fea117a1f7bd773c691f47b03c1db4e0e3",
+        "files/hibur-mono-latin-ext-400-normal.woff2": "eec97d021ff3a8dfd8f51e5e4f3cb42568b8a8cbe481a30b35765a1ffc89f997"
+      }
+    },
+    {
+      "id": "agbalumo",
+      "directory": "ofl/agbalumo",
+      "commit": "81b5f6d5d03ff881640024f73acca7ecd15b989e",
+      "files": [
+        {
+          "name": "Agbalumo-Regular.ttf",
+          "sha256": "d9e35c6debf1319267140838f3c30c3c51d9f47c7050b5482c14c5accf7f4d94"
+        }
+      ],
+      "fontsource": {
+        "files/agbalumo-ethiopic-400-normal.woff2": "481941d0b040bc280a2341ff2bf4f1e370c2f57eacd58cc0040dd78c4d2b9844",
+        "files/agbalumo-latin-400-normal.woff2": "f927e9841d3c94a3815446464a4af808fb5d248d9322cec66c2d89ff2b2d8117",
+        "files/agbalumo-latin-ext-400-normal.woff2": "aaa3400374f9f8d332d4e957f0398808d936582c2562ec7dabe26f6f9cca4c16"
+      }
+    },
+    {
+      "id": "google-sans",
+      "directory": "ofl/googlesans",
+      "commit": "d4eb04601981780781306966afb88e876652bab4",
+      "files": [
+        {
+          "name": "GoogleSans[GRAD,opsz,wght].ttf",
+          "sha256": "d0a87d835a944b8b40d0e82a5651bb59ab97b936a2aeed5946eb57e7b2a3a90a"
+        },
+        {
+          "name": "GoogleSans-Italic[GRAD,opsz,wght].ttf",
+          "sha256": "b6662abd2131cad1b248750149a7f2b644f871ebcc9af7fe4cd1135cd290b6d1"
+        }
+      ],
+      "fontsource": {
+        "files/google-sans-ethiopic-wght-italic.woff2": "d9d29ea9accbc905b44019bae606d67088bb44a330ee3ff0f83e10e238c5c0e3",
+        "files/google-sans-ethiopic-wght-normal.woff2": "68b5c516f8260f4232f4a6ea50453b85ac32f61cfe4520ae2b32b78a1d694383",
+        "files/google-sans-latin-ext-wght-italic.woff2": "bd5736851d0c915c91865d05db509a6f5a82cbd42f564fda199c4d86ba892d2e",
+        "files/google-sans-latin-ext-wght-normal.woff2": "ba4de620a2ec2c5a98b5dba35626505d96661551f1772a8fd76d497734d50132",
+        "files/google-sans-latin-wght-italic.woff2": "6dc293df4966b3cd362fe5995848958ab76b7aa060639d401cd888d448a4df75",
+        "files/google-sans-latin-wght-normal.woff2": "70ed13275972448c0ae41790dd989c8dda3d04b704bac9608d77de2f60b11117"
+      }
+    }
+  ],
+  "fontsourceMirror": "https://cdn.jsdelivr.net/npm"
+}

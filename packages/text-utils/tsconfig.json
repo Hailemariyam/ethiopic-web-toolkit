@@ -1,0 +1,8 @@
+{
+  "extends": "@ethiopic/tsconfig/library.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "customConditions": ["@ethiopic/source"]
+  },
+  "include": ["src"]
+}

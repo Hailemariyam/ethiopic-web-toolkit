@@ -1,0 +1,69 @@
+{
+  "name": "@ethiopic/vue",
+  "version": "0.1.0",
+  "description": "Vue composables and a directive for Ethiopic text: live Ethiopic typing in any input, textarea or contenteditable element, the application's language, and typography stylesheets. Works with server rendering.",
+  "keywords": [
+    "ethiopic",
+    "vue",
+    "composables",
+    "directive",
+    "keyboard",
+    "amharic",
+    "typography"
+  ],
+  "license": "MIT",
+  "homepage": "https://hailemariyam.github.io/ethiopic-web-toolkit/packages/vue",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Hailemariyam/ethiopic-web-toolkit.git",
+    "directory": "packages/vue"
+  },
+  "bugs": "https://github.com/Hailemariyam/ethiopic-web-toolkit/issues",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "@ethiopic/source": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "src",
+    "!src/**/*.test.*",
+    "!src/test-support",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "pnpm run clean && tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "clean": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\""
+  },
+  "dependencies": {
+    "@ethiopic/core": "workspace:*",
+    "@ethiopic/keyboard": "workspace:*",
+    "@ethiopic/typography": "workspace:*"
+  },
+  "peerDependencies": {
+    "vue": ">=3.3.0"
+  },
+  "devDependencies": {
+    "@ethiopic/eslint-config": "workspace:*",
+    "@ethiopic/tsconfig": "workspace:*",
+    "@ethiopic/vitest-config": "workspace:*",
+    "@vitest/coverage-v8": "catalog:",
+    "eslint": "catalog:",
+    "jsdom": "catalog:",
+    "typescript": "catalog:",
+    "vitest": "catalog:",
+    "vue": "catalog:"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

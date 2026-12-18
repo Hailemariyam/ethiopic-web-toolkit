@@ -1,0 +1,66 @@
+name: Pages
+
+# Publishes the documentation site to GitHub Pages, with the playground under /playground/.
+# One-time setup: Settings → Pages → Source: "GitHub Actions".
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build the site
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      # A project site is served under the repository's name, which forks change.
+      DOCS_BASE: /${{ github.event.repository.name }}/
+      PLAYGROUND_BASE: /${{ github.event.repository.name }}/playground/
+      PLAYGROUND_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/playground/
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      # Turbo builds the packages the playground uses first. The docs build checks every link.
+      - name: Build the documentation and the playground
+        run: pnpm exec turbo run build --filter=@ethiopic/docs --filter=@ethiopic/playground
+
+      - name: Put them together
+        run: |
+          mkdir _site
+          cp -R apps/docs/.vitepress/dist/. _site/
+          cp -R apps/playground/dist _site/playground
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    name: Deploy to GitHub Pages
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

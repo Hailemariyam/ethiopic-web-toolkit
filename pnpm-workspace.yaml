@@ -1,0 +1,33 @@
+packages:
+  - apps/*
+  - examples/*
+  - packages/*
+  - tooling/*
+
+# Every third-party version is pinned here once and referenced as "catalog:".
+# Upgrade deliberately: change the version, run `pnpm install`, then `pnpm check`.
+catalog:
+  "@eslint/js": 10.0.1
+  "@types/react": 19.3.4
+  "@types/react-dom": 19.3.0
+  "@vitejs/plugin-react": 6.3.1
+  "@vitejs/plugin-vue": 6.1.1
+  "@vitest/coverage-v8": 5.1.2
+  eslint: 10.17.0
+  globals: 17.15.0
+  jsdom: 31.3.0
+  next: 16.5.3
+  react: 19.3.1
+  react-dom: 19.3.1
+  typescript: 6.0.3
+  typescript-eslint: 8.75.0
+  vite: 8.4.2
+  vitepress: 1.6.4
+  vitest: 5.1.2
+  vue: 3.5.47
+  vue-tsc: 3.4.2
+
+# No dependency runs install scripts. esbuild (used by VitePress's Vite 5) works without its
+# postinstall check, because pnpm installs its platform binary package directly.
+allowBuilds:
+  esbuild: false

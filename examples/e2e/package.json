@@ -1,0 +1,27 @@
+{
+  "name": "@ethiopic/examples-e2e",
+  "version": "0.0.0",
+  "private": true,
+  "description": "End-to-end tests for the examples, run against their production builds in Chromium, Firefox and WebKit.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "test:e2e": "playwright test",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint ."
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@ethiopic/eslint-config": "workspace:*",
+    "@ethiopic/example-government-portal": "workspace:*",
+    "@ethiopic/example-next-js": "workspace:*",
+    "@ethiopic/example-react": "workspace:*",
+    "@ethiopic/example-vanilla-js": "workspace:*",
+    "@ethiopic/example-vue": "workspace:*",
+    "@ethiopic/tsconfig": "workspace:*",
+    "@playwright/test": "1.66.0",
+    "@types/node": "26.6.12",
+    "eslint": "catalog:",
+    "typescript": "catalog:"
+  }
+}

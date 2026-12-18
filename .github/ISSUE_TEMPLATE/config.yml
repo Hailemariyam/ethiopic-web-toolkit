@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Report a security vulnerability
+    url: https://github.com/Hailemariyam/ethiopic-web-toolkit/security/advisories/new
+    about: Report vulnerabilities privately, as SECURITY.md describes.
+  - name: Documentation
+    url: https://hailemariyam.github.io/ethiopic-web-toolkit/
+    about: Guides, API references and the standards the toolkit follows.

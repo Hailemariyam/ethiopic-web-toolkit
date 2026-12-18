@@ -1,0 +1,20 @@
+/*
+ * Ethiopic text on these pages uses the self-hosted Noto Sans Ethiopic. Its @font-face rules
+ * carry unicode-range, so Latin text keeps VitePress's Inter and the Ethiopic file downloads
+ * only for pages that show Ethiopic.
+ */
+:root {
+  --vp-font-family-base:
+    "Inter", "Noto Sans Ethiopic Variable", ui-sans-serif, system-ui, sans-serif,
+    "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  --vp-font-family-mono:
+    ui-monospace, "Menlo", "Monaco", "Consolas", "Liberation Mono", "Courier New",
+    "Noto Sans Ethiopic Variable", monospace;
+}
+
+/* Ethiopic needs more line height than Latin: the typography presets use 1.8 for body text. */
+.vp-doc :lang(am),
+.vp-doc :lang(ti),
+.vp-doc :lang(gez) {
+  line-height: 1.8;
+}

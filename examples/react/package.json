@@ -1,0 +1,33 @@
+{
+  "name": "@ethiopic/example-react",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Ethiopic typing, language state and typography in a React app, with @ethiopic/react.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview --port 4182 --strictPort",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint ."
+  },
+  "dependencies": {
+    "@ethiopic/keyboard": "workspace:*",
+    "@ethiopic/react": "workspace:*",
+    "@ethiopic/text-utils": "workspace:*",
+    "@ethiopic/typography": "workspace:*",
+    "react": "catalog:",
+    "react-dom": "catalog:"
+  },
+  "devDependencies": {
+    "@ethiopic/eslint-config": "workspace:*",
+    "@ethiopic/tsconfig": "workspace:*",
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
+    "@vitejs/plugin-react": "catalog:",
+    "eslint": "catalog:",
+    "typescript": "catalog:",
+    "vite": "catalog:"
+  }
+}

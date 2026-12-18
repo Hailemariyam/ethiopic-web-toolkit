@@ -1,0 +1,32 @@
+{
+  "name": "@ethiopic/example-next-js",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Ethiopic typing and typography in a Next.js App Router app, rendered on the server.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/typography.mjs && next dev --port 4184",
+    "build": "node scripts/typography.mjs && next build",
+    "start": "next start --port 4184",
+    "typecheck": "next typegen && tsc --noEmit",
+    "lint": "eslint ."
+  },
+  "dependencies": {
+    "@ethiopic/react": "workspace:*",
+    "@ethiopic/text-utils": "workspace:*",
+    "@ethiopic/typography": "workspace:*",
+    "next": "catalog:",
+    "react": "catalog:",
+    "react-dom": "catalog:"
+  },
+  "devDependencies": {
+    "@ethiopic/eslint-config": "workspace:*",
+    "@ethiopic/tsconfig": "workspace:*",
+    "@types/node": "26.6.12",
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
+    "eslint": "catalog:",
+    "typescript": "catalog:"
+  }
+}
